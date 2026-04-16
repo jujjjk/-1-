@@ -27,7 +27,7 @@ export default function ModelTableLayout({
     <div className="flex flex-col w-full">
       <div className="flex gap-x-2 items-center pb-[8px]">
         <label className="text-theme-text-primary text-base font-semibold">
-          Available Models
+          可用模型
         </label>
       </div>
       <div className="flex w-full items-center gap-x-[16px]">
@@ -40,7 +40,7 @@ export default function ModelTableLayout({
           />
           <input
             type="search"
-            placeholder="Search models"
+            placeholder="搜索模型"
             value={searchQuery}
             disabled={loading}
             className="min-h-[32px] border-none bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block w-full p-2.5 pl-[30px] py-2 search-input disabled:opacity-50 disabled:cursor-not-allowed"
@@ -69,7 +69,7 @@ export default function ModelTableLayout({
             <span
               className={`text-sm font-medium ${isRefreshing ? "hidden" : "text-theme-text-secondary"}`}
             >
-              Refresh Models
+              刷新模型
             </span>
           </button>
         )}

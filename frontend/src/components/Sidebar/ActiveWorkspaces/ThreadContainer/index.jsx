@@ -121,7 +121,7 @@ export default function ThreadContainer({
   if (loading) {
     return (
       <div className="flex flex-col bg-pulse w-full h-10 items-center justify-center">
-        <p className="text-xs text-white animate-pulse">loading threads....</p>
+        <p className="text-xs text-white animate-pulse">正在加载会话线程...</p>
       </div>
     );
   }
@@ -131,11 +131,23 @@ export default function ThreadContainer({
   return (
     <div className="flex flex-col" role="list" aria-label="Threads">
       <ThreadItem
+        labelDefaults={{
+          threadOptions: "线程选项",
+          deletedThread: "已删除的线程",
+          renameThreadPrompt: "请输入新的线程名称：",
+          threadUpdateFailed: "线程更新失败：{{message}}",
+          deleteThreadConfirm:
+            "确定要删除这个线程吗？该线程下的所有聊天记录都会被删除，且无法恢复。",
+          threadDeleteFailed: "线程删除失败！",
+          threadDeleteSuccess: "线程已删除！",
+          rename: "重命名",
+          deleteThread: "删除线程",
+        }}
         idx={0}
         activeIdx={activeThreadIdx}
         isActive={activeThreadIdx === 0}
         workspace={workspace}
-        thread={{ slug: null, name: "default" }}
+        thread={{ slug: null, name: "默认线程" }}
         hasNext={threads.length > 0 || isVirtualThread}
       />
       {threads.map((thread, i) => (
@@ -154,11 +166,23 @@ export default function ThreadContainer({
       ))}
       {isVirtualThread && (
         <ThreadItem
+          labelDefaults={{
+            threadOptions: "线程选项",
+            deletedThread: "已删除的线程",
+            renameThreadPrompt: "请输入新的线程名称：",
+            threadUpdateFailed: "线程更新失败：{{message}}",
+            deleteThreadConfirm:
+              "确定要删除这个线程吗？该线程下的所有聊天记录都会被删除，且无法恢复。",
+            threadDeleteFailed: "线程删除失败！",
+            threadDeleteSuccess: "线程已删除！",
+            rename: "重命名",
+            deleteThread: "删除线程",
+          }}
           idx={activeThreadIdx}
           activeIdx={activeThreadIdx}
           isActive={true}
           workspace={workspace}
-          thread={{ slug: null, name: "*New Thread", virtual: true }}
+          thread={{ slug: null, name: "*新建线程", virtual: true }}
           hasNext={false}
         />
       )}
@@ -166,6 +190,7 @@ export default function ThreadContainer({
         ctrlPressed={ctrlPressed}
         threads={threads}
         onDelete={handleDeleteAll}
+        label="删除所选线程"
       />
       <NewThreadButton workspace={workspace} />
     </div>
@@ -178,7 +203,7 @@ function NewThreadButton({ workspace }) {
     setLoading(true);
     const { thread, error } = await Workspace.threads.new(workspace.slug);
     if (!!error) {
-      showToast(`Could not create thread - ${error}`, "error", { clear: true });
+      showToast(`创建线程失败：${error}`, "error", { clear: true });
       setLoading(false);
       return;
     }
@@ -211,11 +236,11 @@ function NewThreadButton({ workspace }) {
 
         {loading ? (
           <p className="text-left text-white light:text-theme-text-primary text-sm">
-            Starting Thread...
+            正在创建线程...
           </p>
         ) : (
           <p className="text-left text-white light:text-theme-text-primary text-sm font-semibold">
-            New Thread
+            新建线程
           </p>
         )}
       </div>
@@ -223,7 +248,7 @@ function NewThreadButton({ workspace }) {
   );
 }
 
-function DeleteAllThreadButton({ ctrlPressed, threads, onDelete }) {
+function DeleteAllThreadButton({ ctrlPressed, threads, onDelete, label }) {
   if (!ctrlPressed || threads.filter((t) => t.deleted).length === 0)
     return null;
   return (
@@ -241,7 +266,7 @@ function DeleteAllThreadButton({ ctrlPressed, threads, onDelete }) {
           />
         </div>
         <p className="text-white light:text-theme-text-secondary text-left text-sm group-hover:text-red-400">
-          Delete Selected
+          {label}
         </p>
       </div>
     </button>

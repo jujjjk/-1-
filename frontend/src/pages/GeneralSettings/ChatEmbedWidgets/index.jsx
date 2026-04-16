@@ -18,7 +18,7 @@ export default function ChatEmbedWidgets() {
             className="flex flex-col gap-y-[18px] overflow-y-scroll no-scroll"
           >
             <div className="text-theme-text-primary flex items-center gap-x-2">
-              <p className="text-lg font-medium">Chat Embed</p>
+              <p className="text-lg font-medium">聊天嵌入</p>
             </div>
             <WidgetList
               selectedView={selectedView}
@@ -42,7 +42,7 @@ export default function ChatEmbedWidgets() {
                   >
                     <div className="flex items-center text-sky-400">
                       <CaretLeft size={24} />
-                      <div>Back</div>
+                      <div>返回</div>
                     </div>
                   </button>
                 </div>
@@ -69,7 +69,7 @@ export default function ChatEmbedWidgets() {
         <div className="flex flex-col min-w-[360px] h-[calc(100vh-90px)]">
           <div className="flex-none mb-4">
             <div className="text-theme-text-primary flex items-center gap-x-2">
-              <p className="text-lg font-medium">Chat Embed</p>
+              <p className="text-lg font-medium">聊天嵌入</p>
             </div>
           </div>
 
@@ -116,10 +116,10 @@ function WidgetLayout({ children }) {
 function WidgetList({ selectedView, handleClick }) {
   const views = {
     configs: {
-      title: "Widgets",
+      title: "组件配置",
     },
     chats: {
-      title: "History",
+      title: "历史记录",
     },
   };
 

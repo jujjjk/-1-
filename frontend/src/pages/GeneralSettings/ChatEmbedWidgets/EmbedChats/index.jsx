@@ -63,9 +63,9 @@ export default function EmbedChatsView() {
         exportOptions[exportType];
       const blob = new Blob([chats], { type: mimeType });
       saveAs(blob, `${filenameFunc()}.${fileExtension}`);
-      showToast(`Embed chats exported successfully as ${name}.`, "success");
+      showToast(`嵌入聊天记录已成功导出为 ${name}。`, "success");
     } else {
-      showToast("Failed to export embed chats.", "error");
+      showToast("导出嵌入聊天记录失败。", "error");
     }
   };
 

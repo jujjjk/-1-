@@ -66,13 +66,13 @@ export default function ContextMenu({
         onClick={toggleSelectAll}
         className="block w-full text-left px-4 py-2 text-sm text-theme-text-primary hover:bg-theme-file-picker-hover"
       >
-        {isAllSelected() ? "Unselect All" : "Select All"}
+        {isAllSelected() ? "取消全选" : "全选"}
       </button>
       <button
         onClick={closeContextMenu}
         className="block w-full text-left px-4 py-2 text-sm text-theme-text-primary hover:bg-theme-file-picker-hover"
       >
-        Cancel
+        取消
       </button>
     </div>
   );

@@ -65,22 +65,22 @@ export default function WorkspaceChats() {
         exportOptions[exportType];
       const blob = new Blob([chats], { type: mimeType });
       saveAs(blob, `${filenameFunc()}.${fileExtension}`);
-      showToast(`Chats exported successfully as ${name}.`, "success");
+      showToast(`聊天记录已成功导出为 ${name}。`, "success");
     } else {
-      showToast("Failed to export chats.", "error");
+      showToast("导出聊天记录失败。", "error");
     }
   };
 
   const handleClearAllChats = async () => {
     if (
       !window.confirm(
-        `Are you sure you want to clear all chats?\n\nThis action is irreversible.`
+        `确定要清空所有聊天记录吗？\n\n此操作不可恢复。`
       )
     )
       return false;
     await System.deleteChat(-1);
     setChats([]);
-    showToast("Cleared all chats.", "success");
+    showToast("已清空所有聊天记录。", "success");
   };
 
   const toggleMenu = () => {
@@ -167,7 +167,7 @@ export default function WorkspaceChats() {
                     className="flex items-center gap-x-2 px-4 py-1 border hover:border-transparent light:border-theme-sidebar-border border-white/40 text-white/40 light:text-theme-text-secondary rounded-lg bg-transparent hover:light:text-theme-bg-primary hover:text-theme-text-primary text-xs font-semibold hover:bg-red-500 shadow-[0_4px_14px_rgba(0,0,0,0.25)] h-[34px] w-fit"
                   >
                     <Trash size={18} weight="bold" />
-                    Clear Chats
+                    清空聊天
                   </button>
                 )}
               </div>

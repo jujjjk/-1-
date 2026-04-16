@@ -5,14 +5,14 @@ import { useState } from "react";
 const supportedVectorDBs = ["lancedb"];
 const hint = {
   default: {
-    title: "Default",
+    title: "默认",
     description:
-      "This is the fastest performance, but may not return the most relevant results leading to model hallucinations.",
+      "该模式速度最快，但不一定总能返回最相关结果，可能增加模型幻觉的概率。",
   },
   rerank: {
-    title: "Accuracy Optimized",
+    title: "优先准确性",
     description:
-      "LLM responses may take longer to generate, but your responses will be more accurate and relevant.",
+      "该模式响应可能更慢，但生成结果通常会更准确、更相关。",
   },
 };
 
@@ -27,7 +27,7 @@ export default function VectorSearchMode({ workspace, setHasChanges }) {
     <div>
       <div className="flex flex-col">
         <label htmlFor="name" className="block input-label">
-          Search Preference
+          检索偏好
         </label>
       </div>
       <select
@@ -40,8 +40,8 @@ export default function VectorSearchMode({ workspace, setHasChanges }) {
         }}
         required={true}
       >
-        <option value="default">Default</option>
-        <option value="rerank">Accuracy Optimized</option>
+        <option value="default">默认</option>
+        <option value="rerank">优先准确性</option>
       </select>
       <p className="text-white text-opacity-60 text-xs font-medium py-1.5">
         {hint[selection]?.description}

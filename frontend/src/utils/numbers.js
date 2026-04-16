@@ -1,4 +1,4 @@
-const Formatter = Intl.NumberFormat("en", { notation: "compact" });
+const Formatter = Intl.NumberFormat("zh-CN", { notation: "compact" });
 
 export function numberWithCommas(input) {
   return input.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -9,7 +9,7 @@ export function nFormatter(input) {
 }
 
 export function dollarFormat(input) {
-  return new Intl.NumberFormat("en-us", {
+  return new Intl.NumberFormat("zh-CN", {
     style: "currency",
     currency: "USD",
   }).format(input);

@@ -23,6 +23,7 @@ export default function ThreadItem({
   toggleMarkForDeletion,
   hasNext,
   ctrlPressed = false,
+  labelDefaults = {},
 }) {
   const { slug: urlSlug, threadSlug = null } = useParams();
   const workspaceSlug = workspace?.slug ?? urlSlug;
@@ -79,7 +80,7 @@ export default function ThreadItem({
               <p
                 className={`text-left text-sm text-slate-400/50 light:text-slate-500 italic`}
               >
-                deleted thread
+                {labelDefaults.deletedThread || "已删除的线程"}
               </p>
             </div>
             {ctrlPressed && (
@@ -139,7 +140,7 @@ export default function ThreadItem({
                   type="button"
                   className="border-none"
                   onClick={() => setShowOptions(!showOptions)}
-                  aria-label="Thread options"
+                  aria-label={labelDefaults.threadOptions || "线程选项"}
                 >
                   <DotsThree
                     className="text-slate-300 light:text-theme-text-secondary hover:text-white hover:light:text-theme-text-primary"
@@ -156,6 +157,7 @@ export default function ThreadItem({
                 onRemove={onRemove}
                 close={() => setShowOptions(false)}
                 currentThreadSlug={threadSlug}
+                labels={labelDefaults}
               />
             )}
           </div>
@@ -172,6 +174,7 @@ function OptionsMenu({
   onRemove,
   close,
   currentThreadSlug,
+  labels = {},
 }) {
   const menuRef = useRef(null);
 
@@ -208,9 +211,7 @@ function OptionsMenu({
   }, [menuRef.current, containerRef.current]);
 
   const renameThread = async () => {
-    const name = window
-      .prompt("What would you like to rename this thread to?")
-      ?.trim();
+    const name = window.prompt(labels.renameThreadPrompt || "请输入新的线程名称：")?.trim();
     if (!name || name.length === 0) {
       close();
       return;
@@ -222,7 +223,7 @@ function OptionsMenu({
       { name }
     );
     if (!!message) {
-      showToast(`Thread could not be updated! ${message}`, "error", {
+      showToast(`线程更新失败：${message}`, "error", {
         clear: true,
       });
       close();
@@ -236,17 +237,22 @@ function OptionsMenu({
   const handleDelete = async () => {
     if (
       !window.confirm(
-        "Are you sure you want to delete this thread? All of its chats will be deleted. You cannot undo this."
+        labels.deleteThreadConfirm ||
+          "确定要删除这个线程吗？该线程下的所有聊天记录都会被删除，且无法恢复。"
       )
     )
       return;
     const success = await Workspace.threads.delete(workspace.slug, thread.slug);
     if (!success) {
-      showToast("Thread could not be deleted!", "error", { clear: true });
+      showToast(labels.threadDeleteFailed || "线程删除失败！", "error", {
+        clear: true,
+      });
       return;
     }
     if (success) {
-      showToast("Thread deleted successfully!", "success", { clear: true });
+      showToast(labels.threadDeleteSuccess || "线程已删除！", "success", {
+        clear: true,
+      });
       onRemove(thread.id);
       // Redirect if deleting the active thread
       if (currentThreadSlug === thread.slug) {
@@ -267,7 +273,7 @@ function OptionsMenu({
         className="w-full rounded-md flex items-center p-2 gap-x-2 hover:bg-slate-500/20 text-slate-300 light:text-theme-text-primary"
       >
         <PencilSimple size={18} />
-        <p className="text-sm">Rename</p>
+        <p className="text-sm">{labels.rename || "重命名"}</p>
       </button>
       <button
         onClick={handleDelete}
@@ -275,7 +281,7 @@ function OptionsMenu({
         className="w-full rounded-md flex items-center p-2 gap-x-2 hover:bg-red-500/20 text-slate-300 light:text-theme-text-primary hover:text-red-100"
       >
         <Trash size={18} />
-        <p className="text-sm">Delete Thread</p>
+        <p className="text-sm">{labels.deleteThread || "删除线程"}</p>
       </button>
     </div>
   );

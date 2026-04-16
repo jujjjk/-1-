@@ -37,10 +37,10 @@ export default function ChatSettings({ workspace }) {
       data
     );
     if (updatedWorkspace) {
-      showToast("Workspace updated!", "success", { clear: true });
+      showToast("工作区已更新！", "success", { clear: true });
       setHasChanges(false);
     } else {
-      showToast(`Error: ${message}`, "error", { clear: true });
+      showToast(`错误：${message}`, "error", { clear: true });
       // Keep hasChanges true on error so user can retry
     }
     setSaving(false);
@@ -58,7 +58,7 @@ export default function ChatSettings({ workspace }) {
         {hasChanges && (
           <div className="absolute top-0 right-0">
             <CTAButton type="submit">
-              {saving ? "Updating..." : "Update Workspace"}
+              {saving ? "更新中..." : "更新工作区"}
             </CTAButton>
           </div>
         )}

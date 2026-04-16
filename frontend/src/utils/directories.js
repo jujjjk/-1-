@@ -5,7 +5,7 @@ export function formatDate(dateString) {
     ? new Date()
     : new Date(dateString);
   const options = { year: "numeric", month: "short", day: "numeric" };
-  const formattedDate = date.toLocaleDateString("en-US", options);
+  const formattedDate = date.toLocaleDateString("zh-CN", options);
   return formattedDate;
 }
 
@@ -20,9 +20,9 @@ export function formatDateTimeAsMoment(dateString, format = "LLL") {
 
 export function getFileExtension(path) {
   const hasExtension = path?.includes(".");
-  if (!hasExtension) return "FILE";
+  if (!hasExtension) return "文件";
   const extension = path?.split(".")?.slice(-1)?.[0];
-  return extension?.toUpperCase() || "FILE";
+  return extension?.toUpperCase() || "文件";
 }
 
 export function middleTruncate(str, n) {

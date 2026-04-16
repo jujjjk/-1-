@@ -2,9 +2,9 @@ import { REFETCH_LOGO_EVENT } from "@/LogoContext";
 import { useState, useEffect } from "react";
 
 const availableThemes = {
-  system: "System",
-  light: "Light",
-  dark: "Dark",
+  system: "跟随系统",
+  light: "浅色",
+  dark: "深色",
 };
 
 /**

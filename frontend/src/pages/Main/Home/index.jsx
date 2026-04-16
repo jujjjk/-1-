@@ -40,12 +40,12 @@ async function getTargetWorkspace() {
   return workspaces.length > 0 ? workspaces[0] : null;
 }
 
-async function createDefaultWorkspace(workspaceName = "My Workspace") {
+async function createDefaultWorkspace(workspaceName = "我的工作区") {
   const { workspace, message: errorMsg } = await Workspace.new({
     name: workspaceName,
   });
   if (!workspace) {
-    showToast(errorMsg || "Failed to create workspace", "error");
+    showToast(errorMsg || "创建工作区失败", "error");
     return null;
   }
   return workspace;
@@ -230,7 +230,7 @@ function HomeContent({ workspace, setWorkspace, threadSlug, setThreadSlug }) {
       }
     } catch (error) {
       console.error("Error submitting message:", error);
-      showToast("Failed to send message", "error");
+      showToast("发送消息失败", "error");
       setLoading(false);
     }
   }

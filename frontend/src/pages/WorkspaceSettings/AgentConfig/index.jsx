@@ -61,9 +61,9 @@ export default function WorkspaceAgentConfiguration({ workspace }) {
     await System.updateSystem(data.env);
 
     if (!!updatedWorkspace) {
-      showToast("Workspace updated!", "success", { clear: true });
+      showToast("工作区已更新！", "success", { clear: true });
     } else {
-      showToast(`Error: ${message}`, "error", { clear: true });
+      showToast(`错误：${message}`, "error", { clear: true });
     }
 
     setSaving(false);
@@ -93,12 +93,11 @@ export default function WorkspaceAgentConfiguration({ workspace }) {
                   className="w-fit transition-all duration-300 border border-slate-200 px-5 py-2.5 rounded-lg text-white text-sm items-center flex gap-x-2 hover:bg-slate-200 hover:text-slate-800 focus:ring-gray-800"
                   href={paths.settings.agentSkills()}
                 >
-                  Configure Agent Skills
+                  配置代理技能
                 </a>
                 <p className="text-white text-opacity-60 text-xs font-medium">
-                  Customize and enhance the default agent's capabilities by
-                  enabling or disabling specific skills. These settings will be
-                  applied across all workspaces.
+                  你可以通过启用或禁用特定技能来定制并增强默认代理的能力。
+                  这些设置会应用到所有工作区。
                 </p>
               </div>
             )}
@@ -111,7 +110,7 @@ export default function WorkspaceAgentConfiguration({ workspace }) {
             form="agent-settings-form"
             className="w-fit transition-all duration-300 border border-slate-200 px-5 py-2.5 rounded-lg text-white text-sm items-center flex gap-x-2 hover:bg-slate-200 hover:text-slate-800 focus:ring-gray-800"
           >
-            {saving ? "Updating agent..." : "Update workspace agent"}
+            {saving ? "正在更新代理..." : "更新工作区代理"}
           </button>
         )}
       </form>

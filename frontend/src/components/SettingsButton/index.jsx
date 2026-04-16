@@ -16,9 +16,9 @@ export default function SettingsButton() {
         <Link
           to={paths.home()}
           className="transition-all duration-300 p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover"
-          aria-label="Home"
+          aria-label="首页"
           data-tooltip-id="footer-item"
-          data-tooltip-content="Back to workspaces"
+          data-tooltip-content="返回工作区"
         >
           <ArrowUUpLeft
             className="h-5 w-5 text-white light:text-slate-800"
@@ -33,9 +33,9 @@ export default function SettingsButton() {
       <Link
         to={paths.settings.interface()}
         className="transition-all duration-300 p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover"
-        aria-label="Settings"
+        aria-label="设置"
         data-tooltip-id="footer-item"
-        data-tooltip-content="Open settings"
+        data-tooltip-content="打开设置"
       >
         <Wrench
           className="h-5 w-5 text-white light:text-slate-800"

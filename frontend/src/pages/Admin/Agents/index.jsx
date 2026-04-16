@@ -223,11 +223,11 @@ export default function AdminAgents() {
         _preferences.settings?.disabled_agent_skills ?? []
       );
       setImportedSkills(_preferences.settings?.imported_agent_skills ?? []);
-      showToast(`Agent preferences saved successfully.`, "success", {
+      showToast(`代理偏好已保存。`, "success", {
         clear: true,
       });
     } else {
-      showToast(`Agent preferences failed to save.`, "error", { clear: true });
+      showToast(`保存代理偏好失败。`, "error", { clear: true });
     }
 
     setHasChanges(false);
@@ -298,7 +298,7 @@ export default function AdminAgents() {
     );
 
     if (!success) {
-      showToast(error || "Failed to toggle tool.", "error", { clear: true });
+      showToast(error || "切换工具状态失败。", "error", { clear: true });
       return;
     }
 
@@ -375,7 +375,7 @@ export default function AdminAgents() {
           >
             <div className="text-theme-text-primary flex items-center gap-x-2">
               <Robot size={24} />
-              <p className="text-lg font-medium">Agent Skills</p>
+              <p className="text-lg font-medium">代理技能</p>
             </div>
             {/* Default skills */}
             <SkillList
@@ -396,7 +396,7 @@ export default function AdminAgents() {
 
             <div className="text-theme-text-primary flex items-center gap-x-2 mt-6">
               <Package size={24} />
-              <p className="text-lg font-medium">App Integrations</p>
+              <p className="text-lg font-medium">应用集成</p>
             </div>
             <SkillList
               skills={appIntegrationSkills}
@@ -407,7 +407,7 @@ export default function AdminAgents() {
 
             <div className="text-theme-text-primary flex items-center gap-x-2">
               <Plug size={24} />
-              <p className="text-lg font-medium">Custom Skills</p>
+              <p className="text-lg font-medium">自定义技能</p>
             </div>
             <ImportedSkillList
               skills={importedSkills}
@@ -417,7 +417,7 @@ export default function AdminAgents() {
 
             <div className="text-theme-text-primary flex items-center gap-x-2 mt-6">
               <FlowArrow size={24} />
-              <p className="text-lg font-medium">Agent Flows</p>
+              <p className="text-lg font-medium">代理流程</p>
             </div>
             <AgentFlowsList
               flows={agentFlows}
@@ -463,7 +463,7 @@ export default function AdminAgents() {
                   >
                     <div className="flex items-center text-sky-400">
                       <CaretLeft size={24} />
-                      <div>Back</div>
+                      <div>返回</div>
                     </div>
                   </button>
                 </div>
@@ -543,7 +543,7 @@ export default function AdminAgents() {
                       <div className="flex flex-col items-center justify-center h-full text-theme-text-secondary">
                         <Robot size={40} />
                         <p className="font-medium">
-                          Select an Agent Skill, Agent Flow, or MCP Server
+                          请选择代理技能、代理流程或 MCP 服务器
                         </p>
                       </div>
                     )}
@@ -594,7 +594,7 @@ export default function AdminAgents() {
           <div className="flex-none flex justify-between items-center mb-4">
             <div className="text-theme-text-primary flex items-center gap-x-2">
               <Robot size={24} />
-              <p className="text-lg font-medium">Agent Skills</p>
+              <p className="text-lg font-medium">代理技能</p>
             </div>
             <AgentSkillSettings />
           </div>
@@ -620,7 +620,7 @@ export default function AdminAgents() {
 
               <div className="text-theme-text-primary flex items-center gap-x-2 mt-6">
                 <Package size={24} />
-                <p className="text-lg font-medium">App Integrations</p>
+                <p className="text-lg font-medium">应用集成</p>
               </div>
               <SkillList
                 skills={appIntegrationSkills}
@@ -631,7 +631,7 @@ export default function AdminAgents() {
 
               <div className="text-theme-text-primary flex items-center gap-x-2 mt-4">
                 <Plug size={24} />
-                <p className="text-lg font-medium">Custom Skills</p>
+                <p className="text-lg font-medium">自定义技能</p>
               </div>
               <ImportedSkillList
                 skills={importedSkills}
@@ -642,7 +642,7 @@ export default function AdminAgents() {
               <div className="text-theme-text-primary flex items-center justify-between gap-x-2 mt-4">
                 <div className="flex items-center gap-x-2">
                   <FlowArrow size={24} />
-                  <p className="text-lg font-medium">Agent Flows</p>
+                  <p className="text-lg font-medium">代理流程</p>
                 </div>
                 {agentFlows.length === 0 ? (
                   <Link
@@ -650,7 +650,7 @@ export default function AdminAgents() {
                     className="text-cta-button flex items-center gap-x-1 hover:underline"
                   >
                     <Hammer size={16} />
-                    <p className="text-sm">Create Flow</p>
+                    <p className="text-sm">创建流程</p>
                   </Link>
                 ) : (
                   <Link
@@ -658,7 +658,7 @@ export default function AdminAgents() {
                     className="text-theme-text-secondary hover:text-cta-button flex items-center gap-x-1"
                   >
                     <Hammer size={16} />
-                    <p className="text-sm">Open Builder</p>
+                    <p className="text-sm">打开构建器</p>
                   </Link>
                 )}
               </div>

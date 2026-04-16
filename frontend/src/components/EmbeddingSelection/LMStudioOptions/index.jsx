@@ -129,7 +129,7 @@ export default function LMStudioEmbeddingOptions({ settings }) {
                       onClick={handleAutoDetectClick}
                       className="border-none bg-primary-button text-xs font-medium px-2 py-1 rounded-lg hover:bg-secondary hover:text-white shadow-[0_4px_14px_rgba(0,0,0,0.25)]"
                     >
-                      Auto-Detect
+                      自动检测
                     </button>
                   )}
                 </>

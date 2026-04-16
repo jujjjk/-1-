@@ -26,9 +26,9 @@ export default function VectorDatabase({ workspace }) {
       data
     );
     if (!!updatedWorkspace) {
-      showToast("Workspace updated!", "success", { clear: true });
+      showToast("工作区已更新！", "success", { clear: true });
     } else {
-      showToast(`Error: ${message}`, "error", { clear: true });
+      showToast(`错误：${message}`, "error", { clear: true });
     }
     setSaving(false);
     setHasChanges(false);
@@ -45,7 +45,7 @@ export default function VectorDatabase({ workspace }) {
         {hasChanges && (
           <div className="absolute top-0 right-0">
             <CTAButton type="submit">
-              {saving ? "Updating..." : "Update Workspace"}
+              {saving ? "更新中..." : "更新工作区"}
             </CTAButton>
           </div>
         )}

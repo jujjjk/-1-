@@ -51,14 +51,14 @@ export default function OllamaEmbeddingOptions({ settings }) {
             className="flex gap-x-1 items-center mb-3"
           >
             <label className="text-white text-sm font-semibold block">
-              Max embedding chunk length
+              最大嵌入分块长度
             </label>
             <Info
               size={16}
               className="text-theme-text-secondary cursor-pointer"
             />
             <Tooltip id="max-embedding-chunk-length-tooltip">
-              Maximum length of text chunks, in characters, for embedding.
+              每个嵌入文本块允许的最大字符数。
             </Tooltip>
           </div>
           <input
@@ -83,7 +83,7 @@ export default function OllamaEmbeddingOptions({ settings }) {
           }}
           className="border-none text-theme-text-primary hover:text-theme-text-secondary flex items-center text-sm"
         >
-          {showAdvancedControls ? "Hide" : "Show"} Advanced Settings
+          {showAdvancedControls ? "隐藏" : "显示"}高级设置
           {showAdvancedControls ? (
             <CaretUp size={14} className="ml-1" />
           ) : (
@@ -97,7 +97,7 @@ export default function OllamaEmbeddingOptions({ settings }) {
           <div className="flex flex-col w-60">
             <div className="flex justify-between items-center mb-2">
               <label className="text-white text-sm font-semibold">
-                Ollama Base URL
+                Ollama 服务地址
               </label>
               {loading ? (
                 <PreLoader size="6" />
@@ -108,7 +108,7 @@ export default function OllamaEmbeddingOptions({ settings }) {
                       onClick={handleAutoDetectClick}
                       className="bg-primary-button text-xs font-medium px-2 py-1 rounded-lg hover:bg-secondary hover:text-white shadow-[0_4px_14px_rgba(0,0,0,0.25)]"
                     >
-                      Auto-Detect
+                      自动检测
                     </button>
                   )}
                 </>
@@ -127,7 +127,7 @@ export default function OllamaEmbeddingOptions({ settings }) {
               onBlur={basePath.onBlur}
             />
             <p className="text-xs leading-[18px] font-base text-white text-opacity-60 mt-2">
-              Enter the URL where Ollama is running.
+              填写 Ollama 服务运行的地址。
             </p>
           </div>
           <div className="flex flex-col w-60">
@@ -137,15 +137,14 @@ export default function OllamaEmbeddingOptions({ settings }) {
               className="flex gap-x-1 items-center mb-3"
             >
               <label className="text-white text-sm font-semibold block">
-                Embedding batch size
+                嵌入批处理大小
               </label>
               <Info
                 size={16}
                 className="text-theme-text-secondary cursor-pointer"
               />
               <Tooltip id="ollama-batch-size-tooltip">
-                Number of text chunks to embed in parallel. Higher values
-                improve speed but use more memory. Default is 1.
+                并行处理的文本块数量。值越大速度越快，但占用内存越高。默认值为 1。
               </Tooltip>
             </div>
             <input
@@ -161,19 +160,18 @@ export default function OllamaEmbeddingOptions({ settings }) {
               autoComplete="off"
             />
             <p className="text-xs leading-[18px] font-base text-white text-opacity-60 mt-2">
-              Increase this value to process multiple chunks simultaneously for
-              faster embedding.
+              适当增大该值可并行处理更多文本块，从而提升嵌入速度。
             </p>
           </div>
           <div>
             <label className="text-white font-semibold block mb-3 text-sm">
-              Auth Token (optional)
+              认证令牌（可选）
             </label>
             <input
               type="password"
               name="OllamaLLMAuthToken"
               className="border-none bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block w-full p-2.5"
-              placeholder="Enter your Auth Token"
+              placeholder="输入认证令牌"
               defaultValue={settings?.OllamaLLMAuthToken ? "*".repeat(20) : ""}
               value={authTokenValue.value}
               onChange={authToken.onChange}
@@ -183,11 +181,9 @@ export default function OllamaEmbeddingOptions({ settings }) {
               spellCheck={false}
             />
             <p className="text-xs leading-[18px] font-base text-white text-opacity-60 mt-2">
-              Enter a <code>Bearer</code> Auth Token for interacting with your
-              Ollama server.
+              如果你的 Ollama 部署在鉴权服务后面，可在这里填写用于访问的 <code>Bearer</code> 令牌。
               <br />
-              Used <b>only</b> if running Ollama behind an authentication
-              server.
+              仅在启用了额外鉴权时需要配置。
             </p>
           </div>
         </div>
@@ -224,7 +220,7 @@ function OllamaEmbeddingModelSelection({ settings, basePath = null }) {
     return (
       <div className="flex flex-col w-60">
         <label className="text-white text-sm font-semibold block mb-2">
-          Ollama Embedding Model
+          Ollama 嵌入模型
         </label>
         <select
           name="EmbeddingModelPref"
@@ -233,13 +229,12 @@ function OllamaEmbeddingModelSelection({ settings, basePath = null }) {
         >
           <option disabled={true} selected={true}>
             {!!basePath
-              ? "--loading available models--"
-              : "Enter Ollama URL first"}
+              ? "-- 正在加载可用模型 --"
+              : "请先填写 Ollama 地址"}
           </option>
         </select>
         <p className="text-xs leading-[18px] font-base text-white text-opacity-60 mt-2">
-          Select the Ollama model for embeddings. Models will load after
-          entering a valid Ollama URL.
+          选择用于生成向量嵌入的 Ollama 模型。填写有效地址后会自动加载模型列表。
         </p>
       </div>
     );
@@ -248,7 +243,7 @@ function OllamaEmbeddingModelSelection({ settings, basePath = null }) {
   return (
     <div className="flex flex-col w-60">
       <label className="text-white text-sm font-semibold block mb-2">
-        Ollama Embedding Model
+        Ollama 嵌入模型
       </label>
       <select
         name="EmbeddingModelPref"
@@ -256,7 +251,7 @@ function OllamaEmbeddingModelSelection({ settings, basePath = null }) {
         className="border-none bg-theme-settings-input-bg border-gray-500 text-white text-sm rounded-lg block w-full p-2.5"
       >
         {customModels.length > 0 && (
-          <optgroup label="Your loaded models">
+          <optgroup label="已加载模型">
             {customModels.map((model) => {
               return (
                 <option
@@ -272,7 +267,7 @@ function OllamaEmbeddingModelSelection({ settings, basePath = null }) {
         )}
       </select>
       <p className="text-xs leading-[18px] font-base text-white text-opacity-60 mt-2">
-        Choose the Ollama model you want to use for generating embeddings.
+        选择要用于生成嵌入向量的 Ollama 模型。
       </p>
     </div>
   );
